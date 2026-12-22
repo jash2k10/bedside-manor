@@ -2,13 +2,17 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-43n4Y2R8OsawFlDIik2BJjZSxmeDgOAl59mil1XVGOM='; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-nMa7CbdTpnfvVczkUR7mFkIz4aB8hWim1gP1PIqbI3w='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src data: blob:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
 <title>Bedside Manor</title>
-<meta name="claude:search" content="A cartoon hospital management game. Build rooms, hire doctors and nurses, cure patients with silly made-up illnesses, extend the building, buy land and meet the targets of the first level. Seen from above at an angle, with day and night, sound and saved games. A hospital sim or tycoon game for computers and tablets.">
+<meta name="claude:search" content="A cartoon hospital management game. Build rooms, hire doctors and nurses, cure patients with silly made-up illnesses, extend the building, buy land and meet the targets of ten hospitals. Seen from above at an angle, with day and night, sound and saved games. A hospital sim or tycoon game for computers, tablets and phones.">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0d3873">
 <meta name="apple-mobile-web-app-title" content="Bedside Manor">
 <style>
 /* 40-ui.css */
@@ -204,6 +208,69 @@
 #ui .checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 6px 14px; font-weight: 600; } #ui .checks .good { color: #1c7a41; } #ui .checks .bad { color: #a5261f; }
 @media (hover: hover) and (pointer: fine) { #ui .choices button:not(:disabled):hover, #ui .movers button:not(:disabled):hover { border-color: var(--blue); } }
 
+/* ==== Phones. Everything above is for bigger screens; these two blocks rearrange it. */
+#ui em.more { font-style: normal; }
+/* Both ways up */
+@media (max-width: 599px), (max-height: 499px) {
+  #ui em.more { display: none; }
+  #ui .top { gap: 5px; padding-left: calc(7px + var(--sl)); padding-right: calc(7px + var(--sr)); }
+  #ui .chip { height: 42px; padding: 0 8px; gap: 5px; font-size: 14px; } #ui .chip.money b { font-size: 15.5px; min-width: 58px; } #ui .chip.date { min-width: 0; } #ui .chip.date b { min-width: 0; overflow: hidden; text-overflow: ellipsis; } #ui .ci { font-size: 15px; }
+  #ui .spd { width: 42px; } #ui .menu { width: 46px; height: 42px; }
+  #ui .khead { min-height: 42px; padding: 0 12px; font-size: 14px; }
+  #ui .toast { font-size: 13.5px; padding: 6px 10px; line-height: 1.3; } #ui .left:has(.card) .toast { display: none; } #ui .logbtn { padding: 0 12px; }
+  #ui .strip { min-height: 0; padding: 8px 10px; gap: 8px 10px; } #ui .stext b { font-size: 15px; } #ui .stext span { font-size: 13.5px; min-height: 0; } #ui button.big { height: 48px; min-width: 0; }
+  #ui:has(.bar.placing) .left, #ui:has(.bar.placing) .kpi { display: none; }
+  #ui .shade { padding: calc(6px + var(--st)) calc(6px + var(--sr)) calc(6px + var(--sb)) calc(6px + var(--sl)); }
+  #ui .window { border-width: 2px; border-radius: 14px; } #ui .window > header { min-height: 48px; padding-left: 14px; } #ui .window .scroll { padding: 12px 13px 16px; } #ui .window > footer { padding: 8px 10px; gap: 8px; } #ui p.lead { font-size: 16px; }
+  #ui .gcard { gap: 10px; padding: 8px 10px; } #ui .gcard.step { margin-left: 14px; }
+  #ui .ribbon { padding: 9px 18px 9px 13px; gap: 11px; } #ui .ribbon > span { font-size: 30px; } #ui .ribbon b { font-size: 18px; } #ui .ribbon small { font-size: 13.5px; } #ui .banner { top: calc(var(--toph) + 8px); padding: 0 8px; }
+  #ui .sheet .scroll { padding: 10px 11px 14px; } #ui .sheet { border-width: 2px; }
+  #ui .items { grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); }
+  #ui:has(.sheet) .ribbon { display: none; }
+}
+/* Upright */
+@media (max-width: 599px) {
+  #ui { --toph: calc(50px + var(--st)); --barh: calc(68px + var(--sb)); }
+  #ui .chip.goal { display: none; }
+  #ui .speed { position: fixed; right: calc(8px + var(--sr)); bottom: calc(var(--barh) + 8px); height: 44px; background: rgba(9, 42, 88, .93); border: 2px solid rgba(255, 255, 255, .75); border-radius: 11px; } #ui .spd { height: 40px; }
+  #ui:has(.bar.placing) .speed { display: none; }
+  #ui .kpi { top: calc(var(--toph) + 8px); right: 8px; width: auto; max-height: calc(100% - var(--toph) - var(--barh) - 72px); } #ui .kpi:has(.kbody) { left: 8px; } #ui .kbody .row { font-size: 14.5px; }
+  #ui .left { left: 8px; right: 8px; width: auto; top: calc(var(--toph) + 60px); bottom: calc(var(--barh) + 8px); justify-content: flex-end; } #ui .toasts { margin-top: 0; } #ui .toast { max-width: 100%; } #ui .card { max-height: 46vh; }
+  #ui .bar { left: 5px; right: 5px; bottom: calc(5px + var(--sb)); } #ui .tools { width: 100%; gap: 3px; padding: 3px; border-width: 2px; } #ui .tool { flex: 1 1 0; width: auto; height: 52px; font-size: clamp(9.5px, 2.75vw, 12.5px); border-bottom-width: 3px; border-radius: 8px; } #ui .badge { left: auto; right: -2px; }
+  #ui .strip { flex-wrap: wrap; } #ui .stext { flex: 1 1 60%; } #ui .scost { width: auto; } #ui .sbtns { width: 100%; } #ui .sbtns button.big { flex: 1 1 0; }
+  #ui .drawer { left: 6px; right: 6px; bottom: calc(var(--barh) + 6px); top: calc(var(--toph) + 6px); }
+  #ui .sheet > header { flex-wrap: wrap; gap: 0 8px; padding: 2px 4px 6px 14px; min-height: 46px; } #ui .sheet > header .seg { order: 3; flex: 1 1 100%; margin-right: 10px; } #ui .seg button { flex: 1; padding: 0 6px; }
+  #ui .window nav { padding: 5px 4px 0; gap: 3px; } #ui .window nav button { flex: 1 1 0; min-width: 0; flex-direction: column; gap: 1px; min-height: 56px; padding: 4px 1px; font-size: clamp(10px, 2.9vw, 12.5px); line-height: 1.1; white-space: normal; text-align: center; } #ui .window nav button span { font-size: 18px; line-height: 1.15; }
+  #ui .window > footer .btn { flex: 1 1 auto; min-width: 0; } #ui .sum { flex: 1 1 100%; } #ui .window > footer .btn:only-child { flex: 1 1 100%; }
+  #ui .roles { flex-wrap: nowrap; overflow-x: auto; margin: 0 -13px 10px; padding: 0 13px 4px; touch-action: pan-x; scrollbar-width: none; } #ui .roles button { flex: none; }
+  #ui .cand { grid-template-columns: 1fr auto auto; gap: 4px 12px; } #ui .cwho { grid-column: 1 / 3; } #ui .cand .btn { grid-column: 3; grid-row: 1 / 3; } #ui .cskill { grid-column: 1; } #ui .cskill > span + span { display: none !important; } #ui .cpay { grid-column: 2; } #ui .cpay b, #ui .cpay span { display: inline !important; } #ui .cpay span::before { content: " "; }
+  #ui .mate { grid-template-columns: 48px minmax(0, 1fr) auto; grid-template-areas: "f w p" "f m m" "f i i" "a a a"; gap: 5px 10px; padding: 9px 10px; } #ui .macts .btn { flex: 1 1 auto; padding: 6px 8px; }
+  #ui .league > div { grid-template-columns: 22px minmax(0, 1fr) 42px 40px 46px 46px; gap: 5px; padding: 9px 6px; font-size: 13.5px; } #ui .league .lh { font-size: 10.5px; }
+  #ui .save { flex-wrap: wrap; } #ui .save > div { flex: 1 1 100%; } #ui .save > .btn { flex: 1; }
+  #ui .paper .scroll { padding: 16px 16px 20px; } #ui .paper h1 { font-size: 23px; } #ui .tiles { grid-template-columns: 1fr 1fr; gap: 7px; } #ui .tiles > div { padding: 6px 11px; }
+}
+/* Sideways: the tools stand down the left edge, so the map keeps its height */
+@media (max-height: 499px) and (min-width: 600px) {
+  #ui { --toph: calc(46px + var(--st)); --barh: calc(0px + var(--sb)); --rail: calc(62px + var(--sl)); }
+  #ui .chip, #ui .menu { height: 38px; } #ui .spd { height: 38px; } #ui .top { border-bottom-width: 2px; }
+  #ui .bar:not(.placing) { left: calc(5px + var(--sl)); right: auto; top: calc(var(--toph) + 5px); bottom: calc(5px + var(--sb)); }
+  #ui .tools { flex-direction: column; width: 58px; gap: 2px; padding: 2px; border-width: 2px; border-radius: 11px; } #ui .tool { flex: 1 1 0; width: 100%; height: auto; min-height: 0; font-size: 10.5px; border-bottom: 0; border-left: 3px solid var(--c); border-radius: 7px; } #ui .ti { font-size: 16px; line-height: 1.05; } #ui .tl { line-height: 1.1; } #ui .badge { left: auto; right: -4px; top: -3px; }
+  #ui .bar.placing { bottom: calc(6px + var(--sb)); }
+  #ui .left { left: calc(var(--rail) + 8px); width: 285px; top: calc(var(--toph) + 7px); bottom: calc(7px + var(--sb)); } #ui .card > header { padding: 2px 2px 2px 8px; } #ui .card .avatar { width: 36px; height: 36px; } #ui .card footer { padding: 6px; gap: 6px; } #ui .card footer { flex-wrap: nowrap; } #ui .card footer .btn { min-height: 38px; flex: 1 1 auto; min-width: 0; padding: 4px 6px; font-size: 13px; }
+  #ui .kpi { top: calc(var(--toph) + 7px); right: calc(7px + var(--sr)); width: 255px; max-height: calc(100% - var(--toph) - var(--sb) - 14px); } #ui .kpi:not(:has(.kbody)) { width: auto; }
+  #ui .drawer { left: calc(var(--rail) + 8px); right: calc(7px + var(--sr)); top: calc(var(--toph) + 6px); bottom: calc(6px + var(--sb)); } #ui .sheet > header { min-height: 44px; padding: 0 2px 0 12px; } #ui .seg button { min-height: 38px; }
+  #ui .window > header { min-height: 42px; } #ui .window .x, #ui .sheet .x { height: 40px; } #ui .window nav { padding: 4px 6px 0; } #ui .window nav button { min-height: 36px; font-size: 13px; padding: 0 4px; } #ui .window > footer { padding: 5px 10px; } #ui .window > footer .btn { min-height: 40px; } #ui .window .scroll { padding-top: 9px; } #ui .window { width: min(640px, 100%); }
+}
+/* Sideways with Safari's own bars showing there is very little height: the tools become one-line labels */
+@media (max-height: 329px) and (min-width: 600px) {
+  #ui { --toph: calc(42px + var(--st)); --rail: calc(96px + var(--sl)); }
+  #ui .chip, #ui .menu, #ui .spd { height: 35px; } #ui .tools { width: 92px; } #ui .tool { flex-direction: row; justify-content: flex-start; gap: 5px; padding: 0 0 0 5px; font-size: 11.5px; } #ui .ti { font-size: 14px; }
+  #ui .card > header { min-height: 0; } #ui .card .avatar { width: 30px; height: 30px; }
+}
+/* The narrowest phones */
+@media (max-width: 379px) { #ui .chip { padding: 0 7px; } #ui .chip .ci { display: none; } #ui .chip.rep .ci { display: inline; } #ui .chip.money b { min-width: 0; } }
+@media (max-width: 349px) { #ui .chip { font-size: 13px; } #ui .spd { width: 38px; } #ui .logbtn { font-size: 0; gap: 6px; } #ui .logbtn span { font-size: 17px; } #ui .logbtn b { font-size: 13px; } }
+
 /* 50-title.css */
 /* The title screen. Everything lives under #title. */
 #title { position: fixed; inset: 0; z-index: 500; overflow: hidden; display: flex; flex-direction: column; background: #4c93e0; color: #fff;
@@ -356,9 +423,24 @@
   #title .tt-head { position: absolute; left: 0; right: 24em; }
   #title .tt-deck { padding-bottom: 12px; }
 }
+/* A phone on its side: buttons two abreast, so the whole menu shows at once */
+@media (max-height: 449px) and (min-aspect-ratio: 1/1) and (min-width: 560px) {
+  #title .tt-menu { display: grid; grid-template-columns: 1fr 1fr; width: 25.5em; gap: .28em; align-self: center; }
+  #title .tt-dir, #title .tt-dir + .tt-item:nth-last-child(odd) { grid-column: 1 / -1; }
+  #title .tt-menu .tt-arrow { display: none; } #title .tt-item { gap: .55em; padding-right: .3em; } #title .tt-label { font-size: 1em; }
+  #title .tt-head { left: calc(8px + env(safe-area-inset-left)); right: calc(26.6em + env(safe-area-inset-right)); } #title .tt-logo { --size: min(3.5vw, 10.5vh); } #title .tt-ribbon { margin-top: 1vw; }
+  #title .tt-deck { padding: 5px 12px; } #title .tt-menu { padding: .45em .6em .55em; } #title .tt-dir { padding-bottom: 0; line-height: 1.2; }
+  #title .tt-shade { padding: calc(6px + env(safe-area-inset-top)) calc(8px + env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) calc(8px + env(safe-area-inset-left)); }
+  #title .tt-body { padding: .8em 1em; }
+}
 @media (max-width: 699px) {
   #title .tt-menu { width: 100%; }
   #title .tt-jobs, #title .tt-starts, #title .tt-ctls { grid-template-columns: 1fr; }
+  #title .tt-jobs { gap: .55em; }
+  #title .tt-job { display: grid; grid-template-columns: 2.6em 1fr; gap: 0 .5em; align-items: center; text-align: left; padding: .5em .8em .6em .4em; }
+  #title .tt-job > * { grid-column: 2; } #title .tt-job > .tt-emoji { grid-column: 1; grid-row: 1 / span 3; text-align: center; font-size: 1.6em; }
+  #title .tt-jobinfo { padding-top: .25em; margin: 0; } #title .tt-job:not([aria-checked="true"]) .tt-jobinfo { display: none; }
+  #title .tt-starts { gap: .6em; } #title .tt-start { min-height: 56px; padding: .5em .9em; }
   #title .tt-pinname { display: none; }
   #title .tt-pin { width: 44px; }
   #title .tt-body { padding: .9em; }
@@ -3085,6 +3167,11 @@ const Saves = {
       try { await d.save({ filename: name, data: blob }); } catch { UI.toast('The file was not saved.', 'warn'); }
       return;
     }
+    // On a phone or tablet the share sheet is the clear way to keep a file ("Save to Files"), and the only one from the Home Screen.
+    const file = new File([blob], name, { type: 'application/json' });
+    if (matchMedia('(pointer: coarse)').matches && navigator.canShare && navigator.canShare({ files: [file] })) {
+      try { await navigator.share({ files: [file] }); return; } catch (e) { if (e.name === 'AbortError') return; }
+    }
     const a = document.createElement('a'), url = URL.createObjectURL(blob);
     a.href = url; a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000);
   },
@@ -5117,6 +5204,12 @@ const View = (() => {
     if (View.touch) hover = null;
     refresh();
   }
+  /** On a phone the card covers part of the map: slide what was tapped into the part that still shows. */
+  let seen = null;
+  function reveal(pt, s) {
+    if (!phone()) return; seen = pt; const tall = H > W, x = tall ? clamp(s.x, 50, W - 50) : clamp(s.x, W * 0.62, W - 60), y = tall ? clamp(s.y, 110, Math.max(120, H * 0.24)) : clamp(s.y, 100, H - 50);
+    if (Math.hypot(x - s.x, y - s.y) > 4) glide = { x: pt.x - (x - W / 2) / zoom, y: pt.y - (y - H / 2) / zoom };
+  }
   function select(s) { if (selection === s) return; selection = s; UI.onSelect(s); }
 
   // ---- Finding what's under the pointer
@@ -5139,6 +5232,7 @@ const View = (() => {
   }
 
   // ---- Moving the camera
+  const phone = () => Math.min(W, H) < 500;
   function clampCam() { cam.x = clamp(cam.x, X0, X1); cam.y = clamp(cam.y, -60, Y1); }
   function pan(dx, dy) { glide = null; cam.x -= dx / zoom; cam.y -= dy / zoom; clampCam(); }
   function zoomAt(f, sx = W / 2, sy = H / 2) { const a = toWorld(sx, sy); zoom = clamp(zoom * f, ZMIN, ZMAX); const b = toWorld(sx, sy); cam.x += a.x - b.x; cam.y += a.y - b.y; glide = null; clampCam(); }
@@ -5170,7 +5264,7 @@ const View = (() => {
     pointers.delete(e.pointerId); if (pinch) { if (!pointers.size) pinch = null; return; }
     const p = press; if (!p || p.id !== e.pointerId || !game) return; const s = at(e), pt = toWorld(s.x, s.y), t = tileAt(pt);
     if (p.right) { press = null; if (!p.dragged) { if (mode.type !== 'select') setMode({ type: 'select' }); else select(null); } return; }
-    if (mode.type === 'select') { press = null; if (!p.dragged) { const x = pickAt(pt); if (x) Sound.play('click'); select(x); } return; }
+    if (mode.type === 'select') { press = null; if (!p.dragged) { const x = pickAt(pt); if (x) Sound.play('click'); select(x); if (x) reveal(pt, s); } return; }
     if (p.dragged && !p.start) { press = null; return; }   // that was moving the map
     hover = t;
     if (View.touch) { pend = { tile: t, start: p.dragged ? p.start : null }; press = null; refresh(); return; }   // fingers confirm with the Place button
@@ -5194,7 +5288,8 @@ const View = (() => {
   }
   let gs = 1;
   function resize() {
-    W = innerWidth; H = innerHeight; dpr = Math.min(App.settings.simple ? 1 : 2, devicePixelRatio || 1);
+    const tall = H > W; W = innerWidth; H = innerHeight; if (tall !== (H > W) && selection && seen) reveal(seen, { x: W * 0.72, y: H * 0.5 });   // the phone was turned: keep hold of who was being looked at
+    dpr = Math.min(App.settings.simple ? 1 : 2, devicePixelRatio || 1);
     const w = Math.round(W * dpr), h = Math.round(H * dpr); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } cv.style.width = W + 'px'; cv.style.height = H + 'px';
   }
 
@@ -5216,7 +5311,7 @@ const View = (() => {
     shake() { quakeAt = performance.now() / 1000; },
     setGame(g) {
       dropChunks(); game = g; stat = []; labels = []; statKey = ''; floaters = []; selection = null; UI.onSelect(null); mode = { type: 'select' }; pv = pend = press = hover = tipAt = null; pointers.clear(); pinch = null; keys.clear(); lastBuild = null; clock = 0; View.roofs = false; told = '';
-      if (g) { Art.setLook(g.look); g.touchAll(); zoom = W < 900 ? 0.85 : 1; const st = g.world.street, u = st.uv(g.world.spawn), t = st.tile(u.u, u.v - 9), q = iso(t.x, t.y); cam = { x: q.x, y: q.y - 20 }; clampCam(); }
+      if (g) { Art.setLook(g.look); g.touchAll(); zoom = phone() ? 0.62 : W < 900 ? 0.85 : 1; const st = g.world.street, u = st.uv(g.world.spawn), t = st.tile(u.u, u.v - 9), q = iso(t.x, t.y); cam = { x: q.x, y: q.y - 20 }; clampCam(); }
       refresh();
     },
     setMode, confirm() { if (pend) { press = null; return apply(); } return false; }, cancel() { if (pend && View.touch) { pend = null; hover = null; refresh(); } else setMode({ type: 'select' }); },
@@ -5230,7 +5325,7 @@ const View = (() => {
       if (keys.size) { const v = 750 * dt, x = (keys.has('left') ? 1 : 0) - (keys.has('right') ? 1 : 0), y = (keys.has('up') ? 1 : 0) - (keys.has('down') ? 1 : 0); pan(x * v, y * v); }
       if (glide) { const k = 1 - Math.exp(-dt * 7); cam.x += (glide.x - cam.x) * k; cam.y += (glide.y - cam.y) * k; clampCam(); if (Math.hypot(glide.x - cam.x, glide.y - cam.y) < 2) glide = null; }
       // Dragging out a shape near the edge of the screen moves the map along.
-      if (press && press.dragged && press.start && !press.right) { const s = press.last, m = 44, e = (v, n) => v < m ? 1 : v > n - m ? -1 : 0, x = e(s.x, W), y = e(s.y, H); if (x || y) { pan(x * 420 * dt, y * 420 * dt); const t = tileAt(toWorld(s.x, s.y)); if (!same(t, hover)) { hover = t; refresh(); } } }
+      if (press && press.dragged && press.start && !press.right) { const s = press.last, m = 44, e = (v, n) => v < m ? 1 : v > n - m ? -1 : 0, x = e(s.x, W), y = e(s.y, H - UI.covered); if (x || y) { pan(x * 420 * dt, y * 420 * dt); const t = tileAt(toWorld(s.x, s.y)); if (!same(t, hover)) { hover = t; refresh(); } } }
       if (selection && ((selection instanceof Person && (selection.removed || selection.state === 'dead')) || (selection instanceof Station && selection.removed))) select(null);
       for (const f of floaters) f.age += dt; if (floaters.length && floaters[0].age > 1.6) floaters.shift();
       previewAge += dt; if (mode.type !== 'select' && previewAge > 0.25) refresh(); tipAge += dt; if (tipAt && tipAge > 0.25) tip();
@@ -5765,6 +5860,7 @@ const UI = (() => {
   };
   const sound = k => { try { if (typeof Sound !== 'undefined') Sound.play(k); } catch (e) { /* silence is fine */ } };
   const after = (ms, fn) => { const t = setTimeout(() => { timers.delete(t); fn(); }, ms); timers.add(t); return t; };
+  const small = () => Math.min(root.clientWidth, root.clientHeight) < 500;   // a phone, either way up
   const touch = () => !!(V() && V().touch) || (window.matchMedia && matchMedia('(pointer: coarse)').matches);
   const pct = v => Math.round(clamp(v || 0, 0, 100)) + '%';
   const int = v => fmtNum(Math.round(v || 0));
@@ -5851,7 +5947,7 @@ const UI = (() => {
     const open = kpiOpen ?? root.clientWidth >= 1000;
     return [
       h('button.khead', { type: 'button', 'aria-expanded': String(open), title: open ? 'Hide this panel' : 'Show targets and key metrics', onclick: () => { sound('click'); kpiOpen = !open; draw(); } },
-        h('span', null, open ? `Level ${game.level} targets` : 'Targets & metrics'), h('b', null, `${val('targetsMet', 0)}/${ts.length}`), h('i.chev', { class: open ? 'up' : '' })),
+        h('span', null, open ? `Level ${game.level} targets` : ['Targets', h('em.more', null, ' & metrics')]), h('b', null, `${val('targetsMet', 0)}/${ts.length}`), h('i.chev', { class: open ? 'up' : '' })),
       open && h('div.kbody', { key: 'b' }, ts.map(targetRow), val('bonusList', []).map(bonusRow),
         game.siteComplete && btn('See your results', () => siteDialog(game.level), { cls: 'gold wide', key: 'sc' }),
         h('div.ksub', { key: 'sub' }, 'Key metrics'),
@@ -5863,7 +5959,7 @@ const UI = (() => {
   function bottomBar() {
     const cross = game.staff.filter(s => s.promotable || s.morale < 40).length;
     const b = (id, icon, label, k, colour, fn, tipText, badge) => h('button.tool', { key: id, class: (drawer === id || (win && win.id === id) ? 'on ' : '') + colour, title: `${tipText} (${k})`, type: 'button', onclick: () => { sound('click'); fn(); draw(); } },
-      h('span.ti', null, icon), h('span.tl', null, label), h('span.tk', null, k), badge ? h('span.badge', null, badge) : null);
+      h('span.ti', null, icon), h('span.tl', null, label.split(' ')[0], label.includes(' ') && h('em.more', null, ' ' + label.split(' ')[1])), h('span.tk', null, k), badge ? h('span.badge', null, badge) : null);
     return [
       b('build', '🏗️', 'Build Room', 'B', 'red', () => toggleDrawer('build'), 'Build a room. Q builds another of the last thing'),
       b('furnish', '🪑', 'Furnish', 'F', 'amber', () => toggleDrawer('furnish'), 'Desks, benches, drinks machines, plants'),
@@ -6194,7 +6290,7 @@ const UI = (() => {
     const s = App.settings, set = (k, v) => { s[k] = v; if (typeof Sound !== 'undefined') Sound.volume({ music: s.music, sfx: s.sfx }); if (App.saveSettings) App.saveSettings(); };
     const row = (k, label) => [head(`${label}: ${s[k] ? Math.round(s[k] * 100) + '%' : 'off'}`), h('div.slide', { key: k }, h('span', null, '🔈'), slider(k, Math.round(s[k] * 100), 0, 100, 5, v => set(k, v / 100), label), h('span', null, '🔊'))];
     open({ id: 'sound', title: 'Sound & graphics', icon: '🔊', hold: true, body: () => [row('music', 'Music'), row('sfx', 'Sound effects'), !touch() && para('Press M at any time to switch the music on or off.', 'note'),
-      head('Graphics'), h('div.pickone', { key: 'gfx' }, [[false, 'Full'], [true, 'Simple']].map(([v, label]) => h('button', { type: 'button', class: !!s.simple === v ? 'on' : '', onclick: () => { sound('click'); set('simple', v); draw(); } }, label))), para('Choose Simple if the game feels slow on an older iPad or Mac.', 'note')], foot: () => [btn('Test', () => sound('chime'), { key: 't' }), toMenu()] });
+      head('Graphics'), h('div.pickone', { key: 'gfx' }, [[false, 'Full'], [true, 'Simple']].map(([v, label]) => h('button', { type: 'button', class: !!s.simple === v ? 'on' : '', onclick: () => { sound('click'); set('simple', v); draw(); } }, label))), para('Choose Simple if the game feels slow on an older phone, tablet or computer.', 'note')], foot: () => [btn('Test', () => sound('chime'), { key: 't' }), toMenu()] });
   }
   function help() {
     const steps = ['Furnish ▸ Reception Desk: put it inside your building, near the front door.', 'Build Room ▸ Consult Room, then a Pharmacy and a Ward for treatment.', 'Hire Staff: a Receptionist, a Doctor, a Pharmacist and a couple of Nurses.', 'Add a Triage Room so diagnoses are more certain (fewer deaths!).', 'Benches, plants and a Drinks Machine keep waiting patients calm. Toilets keep the floor dry.', 'A Staff Room lets tired staff recharge, and a Janitor keeps the place clean.'];
@@ -6204,7 +6300,8 @@ const UI = (() => {
       head('Getting started'), h('ol', null, steps.map(s => h('li', null, s))), head('Growing'), para('Grounds ▸ Buy Land next door, lay paths, and put up new buildings or extend the one you have. Select a room to expand or upgrade it.'),
       para('Rooms come in a tree: simple ones first, then the clever ones. The R&D Lab, run by a Scientist, unlocks the rest: new kit, rare diseases and super-specialists.'),
       head('Staying in the job'), para('Patients who storm out or die cost reputation. The board writes to you if you stay in the red, lose your good name, or lose too many patients. Ignore the letters and you lose the hospital.'), para('Disasters, strikes, inspectors and scheming rivals will turn up. Keep some money back, and see Hospital ▸ Board & safety for what you can do in advance.'),
-      head('With a finger'), para('Drag to move around and pinch to zoom. Tap a person, room or building to see how it’s doing. When you build, drag out the shape and press Place.'),
+      head('With a finger'), para('Drag to move around and pinch to zoom. Tap a person, room or building to see how it’s doing. When you build, drag out the shape and press Place. Two fingers move the map while you build.'),
+      touch() && !navigator.standalone && para('On an iPhone, the game’s web page can fill the whole screen: in Safari press Share, then Add to Home Screen. That copy keeps its own saves, so use Save to a file to bring a game across.', 'note'),
       head('With a mouse and keyboard'), h('div.keys', null, [['Drag, arrows, WASD', 'move around'], ['Wheel, + and −', 'zoom'], ['Space', 'pause'], ['1 2 3', 'speed'], ['B F G', 'build, furnish, grounds'], ['H T O', 'hire, staff, hospital'], ['E L', 'research, league'], ['R', 'turn, or move a door'], ['Q', 'build another of the last thing'], ['V M', 'roofs, music'], ['Esc', 'cancel']].map(([k, t]) => h('div', null, key(k), h('span', null, t)))),
     ], foot: () => inGame ? toMenu() : btn('Back to the hospital', () => close(), { cls: 'green' }) });
   }
@@ -6295,7 +6392,7 @@ const UI = (() => {
     log.push({ id: ++msgId, text, kind, when: game ? game.dateString.split(',')[0] : '' }); if (log.length > 60) log.shift();
     unread++;
     const same = toasts.find(t => t.text === text && t.kind === kind); if (same) { same.until = performance.now() + 6500; return; }
-    toasts.push({ id: msgId, text, kind, until: performance.now() + 6500 }); while (toasts.length > (root.clientHeight < 700 ? 3 : 4)) toasts.shift();
+    toasts.push({ id: msgId, text, kind, until: performance.now() + 6500 }); while (toasts.length > (small() ? 2 : root.clientHeight < 700 ? 3 : 4)) toasts.shift();
     redraw();
   }
   function toastView() {
@@ -6394,6 +6491,8 @@ const UI = (() => {
     show() { this.init(); shown = true; root.style.display = 'block'; if (G() !== game) { reset(); game = G(); } draw(); },
     hide() { shown = false; if (root) { reset(); root.style.display = 'none'; } game = null; lastBuild = null; },
     tick: redraw, toast, banner, siteComplete, gameOver, awards, incident, disaster, payTalks, raid, board, help, onHover, key: onKey,
+    /** How much of the bottom of the screen the building strip covers, so dragging near it moves the map. */
+    get covered() { return mode.type !== 'select' && el.bar ? el.bar.offsetHeight : 0; },
     get modalOpen() { return !!win; },
     onMode(m, info) { mode = m || { type: 'select' }; modeInfo = info || {}; if (mode.type !== 'select') { drawer = null; if (['room', 'object', 'decor'].includes(mode.type)) lastBuild = { type: mode.type, kind: mode.kind }; } draw(); },
     onSelect(s) { sel = s || null; if (sel) drawer = null; armed = null; draw(); },
@@ -7034,7 +7133,7 @@ const Title = (() => {
       h('Controls');
       const table = (name, icon, rows) => { const c = el('div', 'tt-ctl'); add(c, el('h4', '', `${icon}  ${name}`)); const dl = el('dl'); for (const [k, v] of rows) add(dl, el('dt', '', k), el('dd', '', v)); return add(c, dl); };
       const mouse = table('Mouse and keyboard', '🖱', [['Drag', 'move around (or two-finger scroll, arrow keys, WASD)'], ['Wheel or pinch', 'zoom in and out (or + and −)'], ['Click', 'look at a person, room or building'], ['When building', 'click to place, or drag to size a room'], ['R', 'turn furniture, or move a new room’s door'], ['Q', 'build another of the last thing'], ['Esc or right-click', 'cancel'], ['Space', 'pause'], ['1  2  3', 'set the speed'], ['B  F  G  H', 'build a room, furnish, grounds, hire'], ['V', 'show or hide the roofs']]);
-      const touch = table('Touch', '👆', [['One finger', 'drag to move around'], ['Two fingers', 'pinch to zoom, and move around while building'], ['Tap', 'look at a person, room or building'], ['When building', 'tap a spot, or drag to size a room'], ['✓ Place', 'build it there'], ['↻ Rotate', 'turn furniture, or move a new room’s door'], ['✕ Cancel', 'stop building'], ['Top bar', 'pause and set the speed']]);
+      const touch = table('Touch', '👆', [['One finger', 'drag to move around'], ['Two fingers', 'pinch to zoom, and move around while building'], ['Tap', 'look at a person, room or building'], ['When building', 'tap a spot, or drag to size a room'], ['✓ Place', 'build it there'], ['↻ Rotate', 'turn furniture, or move a new room’s door'], ['✕ Cancel', 'stop building'], ['Speed buttons', 'pause, play or go faster'], ['iPhone', 'for the full screen: Share, then Add to Home Screen (it keeps its own saves)']]);
       const coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches; add(b, add(el('div', 'tt-ctls'), ...(coarse ? [touch, mouse] : [mouse, touch])));
       h('Staying afloat');
       list('ul', ['Salaries are paid at the end of each month. Don’t hire faster than patients arrive.', 'Tap or click an unhappy patient to see what is bothering them.', 'Machines wear out. A Handyman fixes them before they go bang.', 'When you run out of room, use Grounds to buy the land next door and extend.', 'Specialised rooms need simpler rooms first, and some need research from an R&D Lab.']);
